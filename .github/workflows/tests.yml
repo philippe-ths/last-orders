@@ -13,4 +13,5 @@ jobs:
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 10.0.x
+      - run: docker compose up -d --wait db
       - run: dotnet test LastOrders.slnx

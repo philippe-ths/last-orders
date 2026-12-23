@@ -18,4 +18,8 @@
     <ProjectReference Include="../../src/LastOrders/LastOrders.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Include="../../db/*.sql" Link="db/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>
