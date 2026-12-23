@@ -1,0 +1,33 @@
+services:
+  db:
+    image: &image mcr.microsoft.com/mssql/server:2022-CU28-GDR1-ubuntu-22.04
+    platform: linux/amd64
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: &password Throwaway-local-1
+      SQLCMDPASSWORD: *password
+    ports:
+      - "127.0.0.1:14333:1433"
+    volumes:
+      - data:/var/opt/mssql
+    healthcheck:
+      test: ["CMD", "/opt/mssql-tools18/bin/sqlcmd", "-C", "-S", "localhost", "-U", "sa", "-b", "-Q", "IF EXISTS (SELECT * FROM sys.databases WHERE state_desc <> 'ONLINE') THROW 50000, 'Not ready', 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 36
+
+  setup:
+    image: *image
+    platform: linux/amd64
+    profiles: [setup]
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SQLCMDPASSWORD: *password
+    volumes:
+      - ./db:/db:ro
+    entrypoint: ["/bin/bash", "/db/setup.sh"]
+
+volumes:
+  data:
