@@ -8,5 +8,3 @@ When a subscription plan closes, every member's last charge covers only the days
 - When something does not add up, stop and record nothing. Trying again is better than a wrong charge.
 
 Last Orders works out and records final charges. Taking the money and running the plan belong to other systems.
-
-Horizon: one-shot
